@@ -11,8 +11,10 @@ fetch(db_url)
             productDiv.classList.add('product');
             productDiv.innerHTML = `
                 <h2>${product.name}</h2>
-                <p>Price: $${product.price}</p>
+                <img src="${product.image_url}" alt="${product.name}">
                 <p>${product.description}</p>
+                <p>Price: $${product.price}</p>
+                <a href="#">Seller Profile</a>
             `;
             productsContainer.appendChild(productDiv);
         });
