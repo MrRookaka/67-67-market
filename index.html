@@ -14,14 +14,19 @@
         <div class="head">
             <h1>Marketplace from SUXARIKI</h1>
             <div class="cart">
-                <a href="cart.html">
-                    <img src="cart.png" alt="cart">
+                <a href="cart.html" aria-label="Open cart">
+                    <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6" />
+                        <circle cx="10" cy="20" r="1.4" />
+                        <circle cx="18" cy="20" r="1.4" />
+                    </svg>
                 </a>
                 
             </div>
         </div>
         <div class="products">
         </div>
+        <div class="user-profile" aria-live="polite"></div>
     </div>
     <button class="chat-launcher" type="button" aria-label="Open chat" aria-expanded="false">
         <span class="chat-launcher__icon" aria-hidden="true">Chat</span>
@@ -42,7 +47,7 @@
             <div class="chat-message chat-message--support">
                 <div class="chat-message__avatar" aria-hidden="true">S</div>
                 <div class="chat-message__bubble">
-                    <p>Hello! How can we help you today?</p>
+                    <p>Good bye! I can't answer for your question.</p>
                     <time>Now</time>
                 </div>
             </div>
@@ -58,6 +63,7 @@
         </form>
     </section>
     <script src="script.js"></script>
+    <script src="UserJs.Js"></script>
 </body>
 
 </html>

@@ -31,12 +31,42 @@
     margin-top: 20px;
 }
 
+.user-profile:empty {
+    display: none;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(70, 55, 20, 0.12);
+}
+
+.user-profile img {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
 .product {
     overflow: hidden;
     padding: 16px;
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.8);
     box-shadow: 0 8px 24px rgba(70, 55, 20, 0.12);
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+
+.product:hover {
+    transform: translateY(-8px);
+    background: #fff;
+    box-shadow: 0 16px 36px rgba(70, 55, 20, 0.22);
 }
 
 .product img {
@@ -45,12 +75,60 @@
     margin: 12px 0;
     border-radius: 8px;
     object-fit: cover;
+    transition: transform 220ms ease, filter 220ms ease;
 }
 
-.cart img {
+.product:hover img {
+    transform: scale(1.035);
+    filter: brightness(1.04);
+}
+
+.cart a {
+    display: grid;
     width: 44px;
     height: 44px;
-    object-fit: contain;
+    place-items: center;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    text-decoration: none;
+    transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.cart a:hover,
+.cart a:focus-visible {
+    transform: translateY(-2px) scale(1.05);
+    border-color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.32);
+}
+
+.cart a:focus-visible {
+    outline: 3px solid rgba(94, 75, 33, 0.3);
+    outline-offset: 3px;
+}
+
+.cart-icon {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: #5e4b21;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 180ms ease;
+}
+
+.cart a:hover .cart-icon {
+    transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .product,
+    .product img,
+    .cart a,
+    .cart-icon {
+        transition: none;
+    }
 }
 
 .sr-only {
