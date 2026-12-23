@@ -4,7 +4,7 @@ let id = new URLSearchParams(window.location.search).get("id");
 fetch(db_url)
     .then(response => response.json())
     .then(data => {
-        let user = data.users.find(user => user.id == id);
+        let user = data.users.find(user => user.seller_id == id);
         console.log(user);
         document.querySelector(".user-profile").innerHTML =
             `<img src="${user.photo_url}">
@@ -20,7 +20,7 @@ fetch(db_url)
                 <img src="${product.image_url}" alt="${product.name}">
                 <p>${product.description}</p>
                 <p>Price: $${product.price}</p>
-                <a href="./user_profile.html?id=${product.id}">Seller Profile</a>
+                <a href="./user_profile.html?id=${product.seller_id}">Seller Profile</a>
             `;
             document.querySelector(".user-products").appendChild(productDiv);
         });
