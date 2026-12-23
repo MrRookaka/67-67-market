@@ -7,5 +7,7 @@ fetch(db_url)
         let user = data.users.find(user => user.id == id);
         console.log(user);
         document.querySelector(".user-profile").innerHTML =
-            `<h2>${user.name} ${user.surname}</h2><p>Balance: ${user.balance}</p>`;
+            `<img src="${user.photo_url}">
+            <h2>${user.name} ${user.surname}</h2>
+            <p>Balance: ${user.balance}</p>`;
     });
