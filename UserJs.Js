@@ -4,14 +4,26 @@ let id = new URLSearchParams(window.location.search).get("id");
 fetch(db_url)
     .then(response => response.json())
     .then(data => {
-        let user = data.users.find(user => user.seller_id == id);
-        console.log(user);
-        document.querySelector(".user-profile").innerHTML =
+        const profileContainer = document.querySelector(".user-profile");
+        if (id === null) {
+            profileContainer.textContent = "User ID is missing.";
+            return;
+        }
+
+        const user = data.users.find(user => String(user.seller_id) === id);
+        if (!user) {
+            profileContainer.textContent = "User not found.";
+            return;
+        }
+
+        profileContainer.innerHTML =
             `<img src="${user.photo_url}">
             <h2>${user.name} ${user.surname}</h2>
             <p>Balance: ${user.balance}</p>`;
 
-        let productsByUser = data.products.filter(product => product.id == id);
+        const productsByUser = data.products.filter(
+            product => String(product.seller_id) === id
+        );
         productsByUser.forEach(product => {
             let productDiv = document.createElement('div');
             productDiv.classList.add('product');
